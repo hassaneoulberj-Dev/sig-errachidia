@@ -8,23 +8,29 @@ Projet académique de cartographie sous **ArcGIS ArcMap 10.8**, consacré aux ca
 
 Les images ci-dessous sont les exports fournis dans `Carte/Final_Crate`. Elles n’ont pas été recalculées pendant l’organisation du dépôt.
 
+Le README affiche des aperçus de 1 600 px (100 à 300 Ko) ; **cliquer sur une carte ouvre l’export original en pleine résolution** (jusqu’à 11 698 × 8 271 px et 23 Mo). Les aperçus se régénèrent avec `python scripts/make_previews.py` (Pillow requis).
+
 ### Localisation
-![Localisation](maps/carte_localisation.jpg)
+[![Localisation](maps/previews/carte_localisation.jpg)](maps/carte_localisation.jpg)
 
 ### Zones favorables à l’agriculture
-![Zones favorables](maps/carte_zones_favorables.jpg)
+[![Zones favorables](maps/previews/carte_zones_favorables.jpg)](maps/carte_zones_favorables.jpg)
 
 ### Sensibilité environnementale
-![ESAI](maps/carte_esai.jpg)
+[![ESAI](maps/previews/carte_esai1.jpg)](maps/carte_esai1.jpg)
 
 <details>
 <summary>Voir les cartes thématiques</summary>
 
-![Altitude](maps/carte_altitude.jpg)
-![Pentes](maps/carte_pentes.jpg)
-![Précipitations](maps/carte_precipitations.jpg)
-![Occupation du sol](maps/carte_occupation_sol.jpg)
-![NDVI](maps/carte_ndvi.jpg)
+[![Altitude](maps/previews/carte_altitude.jpg)](maps/carte_altitude.jpg)
+
+[![Pentes](maps/previews/carte_pentes.jpg)](maps/carte_pentes.jpg)
+
+[![Précipitations](maps/previews/carte_precipitations.jpg)](maps/carte_precipitations.jpg)
+
+[![Occupation du sol](maps/previews/carte_occupation_sol.jpg)](maps/carte_occupation_sol.jpg)
+
+[![NDVI](maps/previews/carte_ndvi.jpg)](maps/carte_ndvi.jpg)
 
 </details>
 
@@ -32,13 +38,18 @@ Les images ci-dessous sont les exports fournis dans `Carte/Final_Crate`. Elles n
 
 - `arcmap/` : copies des documents MXD, avec sources réparées et chemins relatifs.
 - `data/` : uniquement les jeux de données nécessaires aux couches activées dans ces copies.
-- `maps/` : exports cartographiques fournis.
+- `maps/` : exports cartographiques fournis ; `maps/previews/` : aperçus légers pour le README.
+- `scripts/make_previews.py` : génération des aperçus.
 - `docs/layers.json` : correspondance entre les couches, leurs sources et les données copiées.
 - `docs/excluded-hidden-layers.json` : couches masquées retirées des copies de publication.
 
 ## Ouvrir le projet
 
 Télécharger l’ensemble du dépôt et conserver les dossiers `arcmap` et `data` au même niveau. Ouvrir un fichier `.mxd` dans ArcMap 10.8. GitHub affiche les cartes JPEG, mais n’exécute pas les projets ArcMap.
+
+### Sans ArcMap : QGIS
+
+Les données de `data/` peuvent aussi être consultées avec [QGIS](https://qgis.org) (gratuit, Windows/macOS/Linux) : *Couche > Ajouter une couche > Ajouter une couche raster*, puis choisir le fichier `hdr.adf` du dossier ESRI GRID voulu (ex. `data/dataset_02/IQC_final/hdr.adf`). Les fichiers `.mxd` (symbologie, mise en page) ne s’ouvrent pas dans QGIS ; la correspondance entre couches et dossiers est donnée par `docs/layers.json`. Penser à `git lfs pull` au préalable.
 
 Les données raster au format ESRI GRID sont des dossiers : conserver tous leurs fichiers et les dossiers `info` associés. Les shapefiles nécessitent notamment les fichiers `.shp`, `.shx`, `.dbf` et `.prj`.
 
